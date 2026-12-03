@@ -67,7 +67,8 @@ const main = async (): Promise<void> => {
     );
   }
 
-  const allowed = loadAppConfig(process.env).allowedUsernames;
+  const config = loadAppConfig(process.env);
+  const allowed = config.allowedUsernames;
   if (!allowed.includes(username)) {
     throw new Error(
       `Only ${allowed.join(', ')} can sign in. Add the name to allowedUsernames in infra/lib/config/app-config.ts and redeploy first.`,
@@ -86,7 +87,7 @@ const main = async (): Promise<void> => {
 
   const passwordHash = await new ScryptPasswordHasher().hash(password);
   const client = DynamoDBDocumentClient.from(
-    new DynamoDBClient({ region: process.env.AWS_REGION ?? 'us-east-1' }),
+    new DynamoDBClient({ region: config.env.region ?? 'us-east-1' }),
   );
   try {
     await client.send(

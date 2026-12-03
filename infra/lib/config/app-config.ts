@@ -17,9 +17,14 @@ export interface AppConfig {
   readonly tags: Readonly<Record<string, string>>;
 }
 
+const resolveRegion = (environment: NodeJS.ProcessEnv): string =>
+  [environment.CDK_DEFAULT_REGION, environment.AWS_REGION, environment.AWS_DEFAULT_REGION].find(
+    (value): value is string => value !== undefined && value !== '',
+  ) ?? 'us-east-1';
+
 export const loadAppConfig = (environment: NodeJS.ProcessEnv): AppConfig => ({
   appName: 'amylase-sensor',
-  env: { account: environment.CDK_DEFAULT_ACCOUNT, region: 'us-east-1' },
+  env: { account: environment.CDK_DEFAULT_ACCOUNT, region: resolveRegion(environment) },
   stageName: 'prod',
   throttling: { rateLimit: 10, burstLimit: 20 },
   logRetention: RetentionDays.ONE_MONTH,

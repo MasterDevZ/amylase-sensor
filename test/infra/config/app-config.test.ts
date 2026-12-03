@@ -2,10 +2,30 @@ import { RetentionDays } from 'aws-cdk-lib/aws-logs';
 import { loadAppConfig } from '../../../infra/lib/config/app-config';
 
 describe('loadAppConfig', () => {
-  it('targets us-east-1 in the account resolved by the CDK CLI', () => {
+  it('targets us-east-1 by default and honours CDK_DEFAULT_REGION or AWS_REGION', () => {
     expect(loadAppConfig({ CDK_DEFAULT_ACCOUNT: '123456789012' }).env).toEqual({
       account: '123456789012',
       region: 'us-east-1',
+    });
+    expect(
+      loadAppConfig({
+        CDK_DEFAULT_ACCOUNT: '123456789012',
+        CDK_DEFAULT_REGION: 'ap-southeast-2',
+        AWS_REGION: 'eu-west-1',
+      }).env,
+    ).toEqual({
+      account: '123456789012',
+      region: 'ap-southeast-2',
+    });
+    expect(
+      loadAppConfig({
+        CDK_DEFAULT_ACCOUNT: '123456789012',
+        CDK_DEFAULT_REGION: '',
+        AWS_REGION: 'ap-southeast-2',
+      }).env,
+    ).toEqual({
+      account: '123456789012',
+      region: 'ap-southeast-2',
     });
   });
 
