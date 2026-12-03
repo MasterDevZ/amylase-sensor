@@ -1,0 +1,59 @@
+{
+  "name": "amylase-sensor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Amylase Sensor: phone-based colorimetric amylase measurements (iPhone Safari web app on AWS Lambda, API Gateway, DynamoDB and S3).",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "typecheck": "tsc",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "jest --coverage",
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm test",
+    "build:web": "node scripts/build-web.mjs",
+    "cdk": "node scripts/cdk.mjs",
+    "synth": "node scripts/cdk.mjs synth",
+    "diff": "node scripts/cdk.mjs diff",
+    "deploy": "node scripts/cdk.mjs deploy --outputs-file cdk-outputs.json",
+    "redeploy": "ts-node scripts/backup.ts --if-present && node scripts/cdk.mjs bootstrap && node scripts/cdk.mjs deploy --require-approval never --outputs-file cdk-outputs.json && ts-node scripts/restore.ts",
+    "destroy": "ts-node scripts/backup.ts && node scripts/cdk.mjs destroy",
+    "backup": "ts-node scripts/backup.ts",
+    "restore": "ts-node scripts/restore.ts",
+    "create-user": "ts-node scripts/create-user.ts",
+    "smoke": "ts-node scripts/smoke-test.ts"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "3.1161.0",
+    "@aws-sdk/client-s3": "3.1161.0",
+    "@aws-sdk/lib-dynamodb": "3.1161.0",
+    "@aws-sdk/s3-request-presigner": "3.1161.0",
+    "aws-cdk-lib": "2.238.0",
+    "constructs": "10.5.0",
+    "pdf-lib": "1.17.1",
+    "zod": "3.25.61"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.2",
+    "@types/aws-lambda": "8.10.159",
+    "@types/jest": "29.5.14",
+    "@types/node": "22.19.11",
+    "@typescript-eslint/eslint-plugin": "8.56.0",
+    "@typescript-eslint/parser": "8.56.0",
+    "aws-cdk": "2.1106.0",
+    "aws-sdk-client-mock": "4.1.0",
+    "esbuild": "0.25.12",
+    "eslint": "9.39.2",
+    "eslint-config-prettier": "10.1.8",
+    "globals": "14.0.0",
+    "jest": "29.7.0",
+    "prettier": "3.8.1",
+    "ts-jest": "29.4.6",
+    "ts-node": "10.9.2",
+    "typescript": "5.9.3"
+  }
+}

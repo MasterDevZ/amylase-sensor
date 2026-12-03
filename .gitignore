@@ -1,0 +1,17 @@
+# Video assets
+assets/
+*.MOV
+*.mov
+
+# Scraper output
+scraped_output/
+
+# Dependencies and build artifacts
+node_modules/
+cdk.out/
+.cdk.staging/
+coverage/
+cdk-outputs.json
+backups/
+*.tsbuildinfo
+.DS_Store
