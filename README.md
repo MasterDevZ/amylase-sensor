@@ -154,6 +154,57 @@ Reference Doc/    Reference document, graphs and the digitised reference data
 The CDK commands go through `scripts/cdk.mjs`, which puts the build output in the system temp folder:
 OneDrive locks files in synced folders while the CDK bundles the function (`EPERM`).
 
+## Deploying and updating from AWS CloudShell
+
+Because this repository is public, you can push code changes to `main` from your desktop and deploy
+directly from **AWS CloudShell** without storing AWS access keys on your machine. Set the region
+environment variables to match your allowed AWS region (for example `ap-southeast-2`; if unset,
+`infra/lib/config/app-config.ts` defaults to `us-east-1`).
+
+### First-time setup (in CloudShell)
+
+Open **AWS CloudShell** in your target region and confirm Node.js 22+ is active (`node -v`; install
+with `nvm install 22 && nvm use 22` if CloudShell shows an older version):
+
+```bash
+export AWS_REGION=ap-southeast-2
+export AWS_DEFAULT_REGION=ap-southeast-2
+
+git clone https://github.com/MasterDevZ/amylase-sensor.git
+cd amylase-sensor
+npm ci
+npm run check
+npm run cdk -- bootstrap
+npm run deploy
+npm run create-user -- aakriti
+npm run create-user -- smoketesting
+```
+
+- `npm run create-user` prompts for a password (minimum 12 characters).
+- On a brand-new stack, the CloudFront edge in front of API Gateway can take up to 10–15 minutes to
+  start serving before running `npm run smoke`.
+
+### Pull latest changes, deploy changeset, and run smoke test
+
+After pushing commits to `main` from your remote desktop, run these in CloudShell (`~/amylase-sensor`):
+
+```bash
+cd ~/amylase-sensor
+export AWS_REGION=ap-southeast-2
+export AWS_DEFAULT_REGION=ap-southeast-2
+
+git fetch origin
+git pull --ff-only origin main
+npm ci
+npm run check
+npm run diff
+npm run deploy
+SMOKE_TEST_PASSWORD='<smoketesting-password>' npm run smoke
+```
+
+- `npm run deploy` updates `AmylaseSensorStack` and refreshes `cdk-outputs.json` (passing `-- --require-approval never` skips IAM confirmation prompts in `npm run deploy -- --require-approval never` if desired).
+- `npm run smoke` runs all end-to-end and security checks against the live endpoint in `cdk-outputs.json` and removes the test records it created afterward.
+
 ## Deleting and redeploying
 
 See [RUNBOOK.md](RUNBOOK.md): `npm run destroy` backs everything up before deleting, and
