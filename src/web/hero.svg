@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 230" role="img" aria-labelledby="hero-title">
+  <title id="hero-title">Test tubes changing colour from blue to brick red as amylase activity rises</title>
+  <defs>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ccfbf1" />
+      <stop offset="0.55" stop-color="#e0f2fe" />
+      <stop offset="1" stop-color="#e0e7ff" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="rack" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0d9488" />
+      <stop offset="0.6" stop-color="#0891b2" />
+      <stop offset="1" stop-color="#6366f1" />
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#60a5fa" />
+      <stop offset="1" stop-color="#1d4ed8" />
+    </linearGradient>
+    <linearGradient id="teal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5eead4" />
+      <stop offset="1" stop-color="#0f766e" />
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bef264" />
+      <stop offset="1" stop-color="#4d7c0f" />
+    </linearGradient>
+    <linearGradient id="amber" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fde047" />
+      <stop offset="1" stop-color="#d97706" />
+    </linearGradient>
+    <linearGradient id="brick" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fb923c" />
+      <stop offset="1" stop-color="#b91c1c" />
+    </linearGradient>
+  </defs>
+  <style>
+    .glass { fill: #ffffff; fill-opacity: 0.55; stroke: #94a3b8; stroke-width: 1.6; }
+    .rim { fill: #f1f5f9; stroke: #94a3b8; stroke-width: 1.4; }
+    .shine { stroke: #ffffff; stroke-opacity: 0.7; stroke-width: 3; stroke-linecap: round; fill: none; }
+    .bubble { fill: #ffffff; fill-opacity: 0.85; opacity: 0; animation: rise 3.6s ease-in infinite; }
+    .d1 { animation-delay: 0.6s; }
+    .d2 { animation-delay: 1.3s; }
+    .d3 { animation-delay: 2.1s; }
+    .d4 { animation-delay: 2.8s; }
+    .frame { fill: none; stroke: #6366f1; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+    .scan { fill: #6366f1; opacity: 0.75; animation: scan 2.8s ease-in-out infinite alternate; }
+    .spark { animation: twinkle 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .s2 { animation-delay: 0.9s; }
+    .s3 { animation-delay: 1.7s; }
+    @keyframes rise {
+      0% { transform: translateY(0); opacity: 0; }
+      20% { opacity: 1; }
+      100% { transform: translateY(-46px); opacity: 0; }
+    }
+    @keyframes scan {
+      from { transform: translateY(0); }
+      to { transform: translateY(112px); }
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.25; transform: scale(0.7); }
+      50% { opacity: 1; transform: scale(1); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .bubble, .scan, .spark { animation: none; }
+      .bubble { opacity: 0.7; }
+    }
+  </style>
+
+  <ellipse cx="180" cy="120" rx="168" ry="100" fill="url(#glow)" />
+  <rect x="50" y="108" width="260" height="12" rx="6" fill="#0f766e" opacity="0.16" />
+
+  <g>
+    <path d="M75 36h26v123a13 13 0 0 1-26 0z" class="glass" />
+    <path d="M75 92h26v67a13 13 0 0 1-26 0z" fill="url(#blue)" />
+    <path d="M82 46v104" class="shine" />
+    <rect x="72" y="30" width="32" height="9" rx="4.5" class="rim" />
+    <circle cx="92" cy="156" r="2.6" class="bubble" />
+    <circle cx="85" cy="150" r="1.8" class="bubble d2" />
+  </g>
+  <g>
+    <path d="M121 36h26v123a13 13 0 0 1-26 0z" class="glass" />
+    <path d="M121 92h26v67a13 13 0 0 1-26 0z" fill="url(#teal)" />
+    <path d="M128 46v104" class="shine" />
+    <rect x="118" y="30" width="32" height="9" rx="4.5" class="rim" />
+    <circle cx="138" cy="158" r="2.2" class="bubble d1" />
+    <circle cx="131" cy="152" r="2.8" class="bubble d3" />
+  </g>
+  <g>
+    <path d="M167 36h26v123a13 13 0 0 1-26 0z" class="glass" />
+    <path d="M167 92h26v67a13 13 0 0 1-26 0z" fill="url(#green)" />
+    <path d="M174 46v104" class="shine" />
+    <rect x="164" y="30" width="32" height="9" rx="4.5" class="rim" />
+    <circle cx="184" cy="157" r="2.4" class="bubble d2" />
+    <circle cx="177" cy="150" r="1.8" class="bubble d4" />
+  </g>
+  <g>
+    <path d="M213 36h26v123a13 13 0 0 1-26 0z" class="glass" />
+    <path d="M213 92h26v67a13 13 0 0 1-26 0z" fill="url(#amber)" />
+    <path d="M220 46v104" class="shine" />
+    <rect x="210" y="30" width="32" height="9" rx="4.5" class="rim" />
+    <circle cx="230" cy="155" r="2.6" class="bubble d3" />
+    <circle cx="223" cy="149" r="2" class="bubble" />
+  </g>
+  <g>
+    <path d="M259 36h26v123a13 13 0 0 1-26 0z" class="glass" />
+    <path d="M259 92h26v67a13 13 0 0 1-26 0z" fill="url(#brick)" />
+    <path d="M266 46v104" class="shine" />
+    <rect x="256" y="30" width="32" height="9" rx="4.5" class="rim" />
+    <circle cx="276" cy="157" r="2.2" class="bubble d4" />
+    <circle cx="269" cy="151" r="2.6" class="bubble d1" />
+  </g>
+
+  <rect x="40" y="174" width="280" height="20" rx="10" fill="url(#rack)" />
+  <rect x="52" y="178" width="256" height="4" rx="2" fill="#ffffff" opacity="0.35" />
+
+  <path d="M156 34v-10h12M204 34v-10h-12M156 168v10h12M204 168v10h-12" class="frame" />
+  <rect x="160" y="42" width="40" height="3" rx="1.5" class="scan" />
+
+  <path d="M58 46l2.4 7.2 7.2 2.4-7.2 2.4L58 65.2l-2.4-7.2-7.2-2.4 7.2-2.4z" fill="#f59e0b" class="spark" />
+  <path d="M310 40l1.8 5.4 5.4 1.8-5.4 1.8-1.8 5.4-1.8-5.4-5.4-1.8 5.4-1.8z" fill="#14b8a6" class="spark s2" />
+  <path d="M318 132l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#6366f1" class="spark s3" />
+  <circle cx="44" cy="140" r="3" fill="#a5b4fc" class="spark s2" />
+  <circle cx="330" cy="92" r="2.4" fill="#fcd34d" class="spark" />
+</svg>

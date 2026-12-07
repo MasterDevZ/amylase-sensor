@@ -1,0 +1,368 @@
+{
+  "description": "Spectrophotometer (absorbance/OD) data digitized from the Origin graphs in this folder. Values are read from markers.",
+  "extracted": "2026-11-02",
+  "accuracy": "Axis calibration residual <= 0.0017 units; absorbance values approx +/-0.003 (Image (3).jpg x-axis approx +/-0.1 uL).",
+  "units": {
+    "starch": "% (percentage)",
+    "benedicts": "quantity (volume) of Benedict's reagent; more volume gives a higher concentration in the tube. The reference document calls this quantity, with volumes between 0 and 250 uL.",
+    "amylase": "U/mL (U = enzyme activity)",
+    "absorbance": "optical density (OD)",
+    "confirmedBy": "user, 2026-11-02"
+  },
+  "datasets": {
+    "starchOptimisation": {
+      "images": [
+        "Image.jpg",
+        "Image (2).jpg"
+      ],
+      "x": [
+        0,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        1,
+        1.2,
+        1.4,
+        1.6,
+        1.8,
+        2,
+        2.2,
+        2.4,
+        2.6
+      ],
+      "absorbance": [
+        0,
+        0.325,
+        0.519,
+        0.65,
+        0.744,
+        0.813,
+        0.867,
+        0.91,
+        0.945,
+        0.975,
+        1.01,
+        1.021,
+        1.041,
+        1.057
+      ],
+      "fit": {
+        "model": "Michaelis-Menten: A = Vmax * x / (Km + x)",
+        "source": "Origin fit shown in Image (2).jpg",
+        "Vmax": 1.30278,
+        "VmaxStdError": 0.00324,
+        "Km": 0.60236,
+        "KmStdError": 0.00483,
+        "rSquared": 0.99993,
+        "adjustedRSquared": 0.99992,
+        "reducedChiSquared": 0.0000074488,
+        "independentRefit": {
+          "Vmax": 1.3039,
+          "Km": 0.6037,
+          "rSquared": 0.99993
+        }
+      },
+      "chosenValue": 1.8,
+      "note": "At 1.8% starch the reaction is at about 75% of Vmax (about 3 x Km); more starch adds little signal."
+    },
+    "benedictsOptimisation": {
+      "images": [
+        "Image (3).jpg"
+      ],
+      "x": [
+        0,
+        25,
+        50,
+        75,
+        100,
+        125,
+        150,
+        175,
+        200,
+        225,
+        250
+      ],
+      "absorbance": [
+        0.001,
+        0.015,
+        0.085,
+        0.073,
+        0.071,
+        0.318,
+        0.521,
+        0.59,
+        0.601,
+        0.621,
+        0.633
+      ],
+      "fit": {
+        "model": "4-parameter logistic: A = top + (bottom - top) / (1 + (x / midpoint)^hill)",
+        "bottom": 0.039,
+        "top": 0.619,
+        "midpoint": 126.8,
+        "hill": 9.88,
+        "rSquared": 0.9921
+      },
+      "chosenValue": 175,
+      "note": "Sharp rise between 100 and 150 uL; 175 uL is the first point on the plateau (about 93% of the maximum)."
+    },
+    "amylaseSingleRun": {
+      "images": [
+        "Image (1).jpg"
+      ],
+      "x": [
+        0,
+        0.05,
+        0.1,
+        0.15,
+        0.2,
+        0.25,
+        0.3,
+        0.35,
+        0.4,
+        0.45,
+        0.5,
+        0.55,
+        0.6,
+        0.65,
+        0.7,
+        0.75,
+        0.8,
+        0.85,
+        0.9,
+        0.95,
+        1
+      ],
+      "absorbance": [
+        0,
+        0.047,
+        0.064,
+        0.21,
+        0.083,
+        0.203,
+        0.185,
+        0.528,
+        0.55,
+        0.653,
+        0.8,
+        0.951,
+        1.35,
+        1.201,
+        1.55,
+        1.753,
+        2.103,
+        2.107,
+        2.112,
+        2.115,
+        2.118
+      ],
+      "fit": {
+        "model": "4-parameter logistic",
+        "bottom": 0.082,
+        "top": 2.708,
+        "midpoint": 0.643,
+        "hill": 3.51,
+        "rSquared": 0.9837
+      },
+      "note": "Sigmoidal; steepest between 0.3 and 0.8; flat at about 2.1 from 0.8 onwards."
+    },
+    "amylaseTriplicate": {
+      "images": [
+        "Image (4).jpg"
+      ],
+      "x": [
+        0,
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9,
+        1,
+        1.1,
+        1.2,
+        1.3,
+        1.4,
+        1.5,
+        1.6,
+        1.7,
+        1.8,
+        1.9,
+        2
+      ],
+      "sets": {
+        "set1": [
+          0,
+          0.017,
+          0.013,
+          0.087,
+          0.105,
+          0.127,
+          0.13,
+          0.269,
+          0.401,
+          0.6,
+          0.721,
+          0.795,
+          1.167,
+          1.293,
+          1.316,
+          1.385,
+          1.46,
+          1.494,
+          1.483,
+          1.498,
+          1.506
+        ],
+        "set2": [
+          0,
+          0.08,
+          0.085,
+          0.07,
+          0.065,
+          0.059,
+          0.115,
+          0.431,
+          0.462,
+          0.536,
+          0.533,
+          0.669,
+          0.672,
+          0.912,
+          1.026,
+          1.288,
+          1.336,
+          1.361,
+          1.483,
+          1.498,
+          1.506
+        ],
+        "set3": [
+          0.009,
+          0.064,
+          0.06,
+          0.072,
+          0.109,
+          0.186,
+          0.678,
+          0.869,
+          1.033,
+          1.111,
+          1.21,
+          1.108,
+          1.254,
+          1.222,
+          1.371,
+          1.456,
+          1.581,
+          1.625,
+          1.483,
+          1.498,
+          1.506
+        ]
+      },
+      "hiddenPoints": {
+        "set1": [
+          0,
+          0.3,
+          0.4,
+          0.6
+        ],
+        "set2": [
+          0,
+          0.1,
+          0.2,
+          0.3
+        ]
+      },
+      "mean": [
+        0.003,
+        0.054,
+        0.053,
+        0.076,
+        0.093,
+        0.124,
+        0.308,
+        0.523,
+        0.632,
+        0.749,
+        0.821,
+        0.857,
+        1.031,
+        1.142,
+        1.238,
+        1.376,
+        1.459,
+        1.493,
+        1.535,
+        1.56,
+        1.58
+      ],
+      "standardDeviation": [
+        0.005,
+        0.033,
+        0.037,
+        0.009,
+        0.024,
+        0.064,
+        0.321,
+        0.31,
+        0.349,
+        0.315,
+        0.349,
+        0.226,
+        0.314,
+        0.203,
+        0.185,
+        0.084,
+        0.071,
+        0.066,
+        0.067,
+        0.081,
+        0.089
+      ],
+      "fitOfMean": {
+        "model": "4-parameter logistic",
+        "bottom": 0.019,
+        "top": 1.822,
+        "midpoint": 1.066,
+        "hill": 2.82,
+        "rSquared": 0.9928,
+        "slopeAt1": 1.26,
+        "slopeAt1_55": 0.63
+      },
+      "fitPerSet": {
+        "set1": {
+          "midpoint": 1.034,
+          "hill": 4.99,
+          "rSquared": 0.9938
+        },
+        "set2": {
+          "midpoint": 1.31,
+          "hill": 3.11,
+          "rSquared": 0.9778
+        },
+        "set3": {
+          "midpoint": 0.747,
+          "hill": 2.97,
+          "rSquared": 0.9751
+        }
+      },
+      "mostLinearRangeOfMean": {
+        "from": 0.2,
+        "to": 1.8,
+        "slope": 1.0368,
+        "intercept": -0.2452,
+        "rSquared": 0.9823,
+        "limitOfDetection": 0.116,
+        "limitOfQuantitation": 0.386,
+        "method": "LOD = 3 x SE(intercept) / slope, LOQ = 10 x SE(intercept) / slope (as in Abughrin et al. 2022)"
+      },
+      "note": "Replicates agree closely at 1.5 U/mL and above (CV 6-8%) but differ widely between 0.8 and 1.2 U/mL (CV 15-104%). The curve is sigmoidal; steepest between 0.8 and 1.4 U/mL."
+    }
+  }
+}
