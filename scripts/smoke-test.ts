@@ -30,8 +30,8 @@ const main = async (): Promise<boolean> => {
   const aws = new SmokeAws(outputs, region);
 
   let username = process.env.SMOKE_TEST_USERNAME?.trim() ?? '';
-  let password = '';
-  let totpSecret = '';
+  let password: string;
+  let totpSecret: string;
   let ephemeralUser = false;
 
   if (username !== '') {
