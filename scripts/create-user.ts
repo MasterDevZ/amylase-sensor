@@ -199,7 +199,9 @@ const main = async (): Promise<void> => {
     );
   } catch (error) {
     if (error instanceof ConditionalCheckFailedException) {
-      throw new Error(`User ${username} already exists. Add --reset to set a new password.`);
+      throw new Error(`User ${username} already exists. Add --reset to set a new password.`, {
+        cause: error,
+      });
     }
     throw error;
   }

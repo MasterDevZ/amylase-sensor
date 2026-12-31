@@ -15,10 +15,12 @@ export const send = async (
   } catch (error) {
     const what = `${init.method ?? 'GET'} ${new URL(url).pathname}`;
     if (error instanceof Error && error.name === 'TimeoutError') {
-      throw new Error(`${what}: no answer within ${String(seconds)} s`);
+      throw new Error(`${what}: no answer within ${String(seconds)} s`, { cause: error });
     }
     const cause = error instanceof Error && error.cause instanceof Error ? error.cause.message : '';
-    throw new Error(`${what}: ${describeError(error)}${cause === '' ? '' : ` (${cause})`}`);
+    throw new Error(`${what}: ${describeError(error)}${cause === '' ? '' : ` (${cause})`}`, {
+      cause: error,
+    });
   }
 };
 
